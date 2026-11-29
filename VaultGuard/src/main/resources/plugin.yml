@@ -1,0 +1,9 @@
+name: VaultGuard
+version: 1.0.0
+main: com.example.vaultguard.VaultGuard
+api-version: '26.3'
+description: Personal virtual vaults with a victim-only PvP lockout.
+commands:
+  vault:
+    description: Opens your personal virtual vault.
+    usage: /vault
