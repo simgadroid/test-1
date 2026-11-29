@@ -1,0 +1,34 @@
+
+name: Build Minecraft Plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Extract plugin
+        run: unzip DogFriendly-Paper-26.3-source.zip -d project
+
+      - name: Build JAR
+        run: mvn -B -f project/DogFriendly/pom.xml clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: DogFriendly-JAR
+          path: project/DogFriendly/target/*.jar
